@@ -1,0 +1,3 @@
+import ServicesGrid from "@/components/sections/ServicesGrid";
+import { DedicatedPage } from "./DedicatedPage";
+export default function Services() { return <DedicatedPage eyebrow="Capabilities" title="Technology built to move business forward." description="From first product idea to dependable systems, we engineer digital experiences that scale."><ServicesGrid /></DedicatedPage>; }
