@@ -8,7 +8,7 @@ export default function HeroSection() {
     <div className="relative mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 gap-14 overflow-hidden px-5 pb-20 pt-12 sm:px-8 sm:pb-28 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:gap-10 lg:pt-20">
       <div className="relative z-10 min-w-0">
         <p className="eyebrow mb-6 text-[#19C2E6]">Websites · Apps · Business systems — Ghana</p>
-        <h1 className="max-w-3xl text-balance text-4xl font-extrabold leading-[1.08] tracking-[-.055em] sm:text-6xl lg:text-[4.25rem]">We build software that helps your business <span className="text-[#FF7A1A]">sell, serve and grow.</span></h1>
+        <h1 className="max-w-3xl text-balance text-4xl font-extrabold leading-[1.08] tracking-[-.055em] sm:text-6xl lg:text-[4.25rem]">Websites, apps and business systems for Ghanaian businesses.</h1>
         <p className="mt-6 max-w-xl text-base leading-7 text-slate-200 sm:text-lg sm:leading-8">Websites, mobile apps and business systems for Ghanaian businesses. WhatsApp-first, mobile-friendly and built around the way your team works.</p>
         <div className="mt-8 flex min-w-0 flex-wrap gap-3">
           <a href={whatsapp} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-extrabold text-[#052b16] transition hover:bg-[#56e483]"><MessageCircle size={18} /> Chat on WhatsApp</a>

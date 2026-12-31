@@ -8,44 +8,56 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import Index from "./pages/Index";
 import Packages from "./pages/Packages";
+import { getService } from "@/data/services";
 
 const Portfolio = lazy(() => import("./pages/Portfolio"));
 const Services = lazy(() => import("./pages/Services"));
 const WhyUs = lazy(() => import("./pages/WhyUs"));
 const Process = lazy(() => import("./pages/Process"));
 const Contact = lazy(() => import("./pages/Contact"));
+const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
+const siteUrl = "https://beks-build.vercel.app";
 const pageMeta: Record<string, { title: string; description: string }> = {
-  "/": { title: "BEKs Build | Websites, Apps & Business Systems in Ghana", description: "Websites, mobile apps and custom software for businesses in Ghana. WhatsApp-first, mobile-friendly digital solutions from BEKs Build." },
-  "/services": { title: "Services | BEKs Build Ghana", description: "Web development, mobile apps, UI/UX design, cloud solutions, SEO, support and custom software from BEKs Build." },
-  "/portfolio": { title: "Products & Concepts | BEKs Build Ghana", description: "Explore BEKTIX and DivineDesk, plus concept work clearly labelled by BEKs Build." },
-  "/why-us": { title: "Why BEKs Build | Digital Solutions in Ghana", description: "A collaborative local team for websites, apps and business software in Ghana." },
-  "/process": { title: "Our Process | BEKs Build Ghana", description: "Discover, design, build and launch your next digital project with BEKs Build." },
-  "/packages": { title: "Packages | BEKs Build Ghana", description: "Explore website, care and custom software packages. Contact BEKs Build for a project-specific quote." },
-  "/contact": { title: "Contact BEKs Build | Start a Project", description: "Start a project with BEKs Build. Contact us on WhatsApp, phone or email." },
+  "/": { title: "Website Design & Development in Ghana | BEKs Build", description: "BEKs Build creates mobile-friendly websites, apps and business systems for Ghanaian businesses. Discuss your project with our team on WhatsApp." },
+  "/services": { title: "Web Design, Apps & Software Services | BEKs Build", description: "Explore website development, mobile apps, UI/UX design and custom business software from BEKs Build in Ghana." },
+  "/portfolio": { title: "BEKTIX, DivineDesk & Product Concepts | BEKs Build", description: "See BEKTIX and DivineDesk, plus clearly labelled product concepts from BEKs Build." },
+  "/why-us": { title: "About BEKs Build | Digital Solutions in Ghana", description: "Learn how BEKs Build works with Ghanaian businesses on websites, apps and custom software." },
+  "/process": { title: "Our Website & Software Process | BEKs Build", description: "See how BEKs Build takes a project from discovery and design through development, launch and support." },
+  "/packages": { title: "Website & Software Packages | BEKs Build Ghana", description: "Compare website, care and custom software scopes. Request a project-specific quote from BEKs Build." },
+  "/contact": { title: "Contact BEKs Build | Website Projects in Ghana", description: "Start a website, app or business software project with BEKs Build. Contact us by WhatsApp, phone or email." },
 };
 
 function RouteEffects() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    const meta = pageMeta[pathname] || { title: "Page not found | BEKs Build", description: "The page you are looking for could not be found. Explore BEKs Build services or contact us." };
-    document.title = meta.title;
+    const service = pathname.startsWith("/services/") ? getService(pathname.slice("/services/".length)) : undefined;
+    const meta = pageMeta[pathname] || (service ? { title: `${service.name} in Ghana | BEKs Build`, description: service.metaDescription } : undefined);
+    const isKnownRoute = Boolean(meta);
+    const currentMeta = meta || { title: "Page not found | BEKs Build", description: "The page you are looking for could not be found. Explore BEKs Build services or contact us." };
+    document.title = currentMeta.title;
     const setMeta = (selector: string, attr: string, key: string, value: string) => {
       let tag = document.head.querySelector<HTMLMetaElement>(selector);
       if (!tag) { tag = document.createElement("meta"); tag.setAttribute(attr, key); document.head.appendChild(tag); }
       tag.content = value;
     };
-    setMeta('meta[name="description"]', "name", "description", meta.description);
-    setMeta('meta[property="og:title"]', "property", "og:title", meta.title);
-    setMeta('meta[property="og:description"]', "property", "og:description", meta.description);
+    setMeta('meta[name="description"]', "name", "description", currentMeta.description);
+    setMeta('meta[name="robots"]', "name", "robots", isKnownRoute ? "index, follow, max-image-preview:large" : "noindex, follow");
+    setMeta('meta[property="og:title"]', "property", "og:title", currentMeta.title);
+    setMeta('meta[property="og:description"]', "property", "og:description", currentMeta.description);
     setMeta('meta[property="og:type"]', "property", "og:type", "website");
-    setMeta('meta[property="og:url"]', "property", "og:url", `${window.location.origin}${pathname}`);
-    setMeta('meta[property="og:image"]', "property", "og:image", `${window.location.origin}/logo.jpeg`);
+    setMeta('meta[property="og:url"]', "property", "og:url", `${siteUrl}${pathname}`);
+    setMeta('meta[property="og:image"]', "property", "og:image", `${siteUrl}/logo.jpeg`);
+    setMeta('meta[property="og:site_name"]', "property", "og:site_name", "BEKs Build");
+    setMeta('meta[property="og:locale"]', "property", "og:locale", "en_GH");
     setMeta('meta[name="twitter:card"]', "name", "twitter:card", "summary");
-    setMeta('meta[name="twitter:title"]', "name", "twitter:title", meta.title);
-    setMeta('meta[name="twitter:description"]', "name", "twitter:description", meta.description);
-    setMeta('meta[name="twitter:image"]', "name", "twitter:image", `${window.location.origin}/logo.jpeg`);
+    setMeta('meta[name="twitter:title"]', "name", "twitter:title", currentMeta.title);
+    setMeta('meta[name="twitter:description"]', "name", "twitter:description", currentMeta.description);
+    setMeta('meta[name="twitter:image"]', "name", "twitter:image", `${siteUrl}/logo.jpeg`);
+    const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]') || document.head.appendChild(Object.assign(document.createElement("link"), { rel: "canonical" }));
+    if (isKnownRoute) canonical.href = `${siteUrl}${pathname === "/" ? "/" : pathname}`;
+    else canonical.remove();
   }, [pathname]);
   useEffect(() => {
     if (hash) {
@@ -98,6 +110,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/services/:serviceSlug" element={<ServiceDetail />} />
             <Route path="/why-us" element={<WhyUs />} />
             <Route path="/process" element={<Process />} />
             <Route path="/packages" element={<Packages />} />

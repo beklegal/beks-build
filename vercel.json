@@ -1,3 +1,4 @@
 {
+  "redirects": [{ "source": "/pricing", "destination": "/packages", "permanent": true }],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

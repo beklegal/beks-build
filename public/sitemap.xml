@@ -2,6 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://beks-build.vercel.app/</loc></url>
   <url><loc>https://beks-build.vercel.app/services</loc></url>
+  <url><loc>https://beks-build.vercel.app/services/web-development</loc></url>
+  <url><loc>https://beks-build.vercel.app/services/mobile-app-development</loc></url>
+  <url><loc>https://beks-build.vercel.app/services/ui-ux-design</loc></url>
+  <url><loc>https://beks-build.vercel.app/services/cloud-solutions</loc></url>
+  <url><loc>https://beks-build.vercel.app/services/seo-digital-marketing</loc></url>
+  <url><loc>https://beks-build.vercel.app/services/maintenance-support</loc></url>
+  <url><loc>https://beks-build.vercel.app/services/custom-software</loc></url>
   <url><loc>https://beks-build.vercel.app/portfolio</loc></url>
   <url><loc>https://beks-build.vercel.app/why-us</loc></url>
   <url><loc>https://beks-build.vercel.app/process</loc></url>

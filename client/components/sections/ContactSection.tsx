@@ -1,11 +1,15 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
+import { getService } from "@/data/services";
 import { Mail, Phone, MapPin, Send, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 
 const inputClass = "min-h-12 w-full rounded-xl border border-[#CBD8E6] bg-white px-4 py-3 text-sm text-[#10233B] outline-none transition placeholder:text-[#475569] focus:border-[#0B84FF] focus:ring-2 focus:ring-[#0B84FF]/15";
 
 export default function ContactSection() {
-  const [formData, setFormData] = useState({ name: "", phone: "", email: "", projectType: "Website", projectSize: "", message: "" });
+  const location = useLocation();
+  const service = getService(new URLSearchParams(location.search).get("service") ?? undefined);
+  const [formData, setFormData] = useState(() => ({ name: "", phone: "", email: "", projectType: service?.slug === "mobile-app-development" ? "Mobile app" : service?.slug === "custom-software" || service?.slug === "cloud-solutions" ? "Business system" : service?.slug === "ui-ux-design" || service?.slug === "maintenance-support" ? "Other" : "Website", projectSize: "", message: service ? `I would like to learn more about ${service.name} for my project.` : "" }));
   const [isSubmitting, setIsSubmitting] = useState(false);
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
   const handleSubmit = async (e: React.FormEvent) => {
