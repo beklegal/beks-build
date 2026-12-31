@@ -39,7 +39,7 @@ const neonColors = [
 
 export default function TechStack() {
   return (
-    <section className="relative py-24 px-4 sm:px-6 lg:px-8 bg-slate-900 overflow-hidden">
+    <section className="relative py-24 px-4 sm:px-6 lg:px-8 bg-[#101a2d] overflow-hidden">
       {/* Background glow */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">
         <div className="absolute top-1/4 left-0 w-96 h-96 bg-neon-blue rounded-full blur-3xl"></div>
@@ -49,10 +49,10 @@ export default function TechStack() {
 
       <div className="relative z-10 max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#f8fafc] mb-6">
             Next-Generation Tech Stack
           </h2>
-          <p className="text-xl text-slate-300 max-w-2xl mx-auto">
+          <p className="text-xl text-[#cbd5e1] max-w-2xl mx-auto">
             We leverage cutting-edge technologies to build solutions that are fast, scalable, and future-proof.
           </p>
         </div>
@@ -67,7 +67,7 @@ export default function TechStack() {
             >
               <div className="flex items-center gap-4 mb-6">
                 <span className="text-3xl">{item.icon}</span>
-                <h3 className="text-xl font-bold text-white group-hover:text-neon-cyan transition-colors duration-300">
+                <h3 className="text-xl font-bold text-[#f8fafc] group-hover:text-neon-cyan transition-colors duration-300">
                   {item.category}
                 </h3>
               </div>
@@ -76,7 +76,7 @@ export default function TechStack() {
                 {item.techs.map((tech, techIndex) => (
                   <div
                     key={techIndex}
-                    className="px-4 py-2 rounded-full border border-slate-600/50 bg-slate-800/30 text-slate-300 text-sm font-medium hover:border-neon-cyan hover:text-neon-cyan hover:shadow-glow-cyan hover:bg-neon-cyan/10 transition-all duration-300 group-hover:translate-y-[-2px]"
+                    className="px-4 py-2 rounded-full border border-slate-600/50 bg-[#ffffff]/30 text-[#cbd5e1] text-sm font-medium hover:border-neon-cyan hover:text-neon-cyan hover:shadow-glow-cyan hover:bg-neon-cyan/10 transition-all duration-300 group-hover:translate-y-[-2px]"
                     style={{
                       animationDelay: `${techIndex * 0.05}s`,
                     }}
@@ -92,10 +92,10 @@ export default function TechStack() {
         {/* Tech message */}
         <div className="relative mt-12">
           <div className="glassmorphism-lg p-10 rounded-xl border-2 border-neon-cyan/30 text-center hover:border-neon-cyan hover:shadow-glow-cyan transition-all duration-300">
-            <p className="text-slate-300 mb-4 text-lg">
+            <p className="text-[#cbd5e1] mb-4 text-lg">
               Not seeing your preferred technology?
             </p>
-            <p className="text-white font-semibold mb-6">
+            <p className="text-[#f8fafc] font-semibold mb-6">
               We're always learning and adapting to our clients' needs. Let's discuss what works best for your vision.
             </p>
             <a
@@ -110,22 +110,22 @@ export default function TechStack() {
         </div>
 
         {/* Tech philosophy */}
-        <div className="mt-16 pt-12 border-t border-slate-700/50">
+        <div className="mt-16 pt-12 border-t border-[#334155]/50">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
-              <div className="text-4xl mb-3">⚡</div>
-              <h4 className="text-lg font-bold text-white mb-2">Performance First</h4>
-              <p className="text-slate-400">Lightning-fast applications optimized for every device.</p>
+              <div className="text-sm font-mono text-neon-cyan mb-3">01</div>
+              <h4 className="text-lg font-bold text-[#f8fafc] mb-2">Performance First</h4>
+              <p className="text-[#94a3b8]">Lightning-fast applications optimized for every device.</p>
             </div>
             <div className="text-center">
-              <div className="text-4xl mb-3">🔒</div>
-              <h4 className="text-lg font-bold text-white mb-2">Security Built-in</h4>
-              <p className="text-slate-400">Enterprise-grade security practices from day one.</p>
+              <div className="text-sm font-mono text-neon-cyan mb-3">01</div>
+              <h4 className="text-lg font-bold text-[#f8fafc] mb-2">Security Built-in</h4>
+              <p className="text-[#94a3b8]">Enterprise-grade security practices from day one.</p>
             </div>
             <div className="text-center">
-              <div className="text-4xl mb-3">📈</div>
-              <h4 className="text-lg font-bold text-white mb-2">Scalable Architecture</h4>
-              <p className="text-slate-400">Systems designed to grow with your success.</p>
+              <div className="text-sm font-mono text-neon-cyan mb-3">01</div>
+              <h4 className="text-lg font-bold text-[#f8fafc] mb-2">Scalable Architecture</h4>
+              <p className="text-[#94a3b8]">Systems designed to grow with your success.</p>
             </div>
           </div>
         </div>

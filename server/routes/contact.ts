@@ -3,13 +3,16 @@ import { Resend } from "resend";
 
 interface ContactFormData {
   name: string;
+  phone?: string;
   email: string;
+  projectType?: string;
+  projectSize?: string;
   message: string;
 }
 
 export const handleContactForm: RequestHandler = async (req, res) => {
   try {
-    const { name, email, message } = req.body as ContactFormData;
+    const { name, phone, email, projectType, projectSize, message } = req.body as ContactFormData;
 
     // Validation
     if (!name || !email || !message) {
@@ -42,7 +45,7 @@ export const handleContactForm: RequestHandler = async (req, res) => {
         to: recipientEmail,
         from: "BEKs Build <onboarding@resend.dev>",
         subject: `New Contact Form Submission from ${name}`,
-        body: message,
+        body: `Phone: ${phone || "Not provided"}\nProject type: ${projectType || "Not specified"}\nProject size: ${projectSize || "Not specified"}\n\n${message}`,
         senderEmail: email,
       };
 
@@ -79,6 +82,9 @@ export const handleContactForm: RequestHandler = async (req, res) => {
               <h3 style="color: #666; font-size: 14px; margin-bottom: 5px;">From:</h3>
               <p style="color: #333; margin: 0;"><strong>${name}</strong></p>
               <p style="color: #666; margin: 0; font-size: 14px;">${email}</p>
+              <p style="color: #666; margin: 0; font-size: 14px;">Phone / WhatsApp: ${phone || "Not provided"}</p>
+              <p style="color: #666; margin: 0; font-size: 14px;">Project type: ${projectType || "Not specified"}</p>
+              <p style="color: #666; margin: 0; font-size: 14px;">Project size: ${projectSize || "Not specified"}</p>
             </div>
             
             <div style="margin-bottom: 20px;">
@@ -125,7 +131,6 @@ export const handleContactForm: RequestHandler = async (req, res) => {
               <h3 style="color: #2196F3; margin-top: 0;">What happens next?</h3>
               <ul style="color: #666; margin: 10px 0; padding-left: 20px;">
                 <li style="margin-bottom: 8px;">Our team will review your message</li>
-                <li style="margin-bottom: 8px;">We'll contact you within 24 hours</li>
                 <li>Let's discuss how we can help with your project</li>
               </ul>
             </div>

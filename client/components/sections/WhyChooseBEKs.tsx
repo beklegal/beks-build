@@ -1,91 +1,15 @@
-import { Check } from "lucide-react";
+import { ArrowRight, Check, MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const reasons = [
-  {
-    title: "Future-Proof Architecture",
-    description: "Built with scalability and longevity in mind. Your software grows with your business.",
-  },
-  {
-    title: "Clean & Scalable Code",
-    description: "Well-documented, maintainable code that becomes an asset, not a liability.",
-  },
-  {
-    title: "Security-First Mindset",
-    description: "Modern security practices baked into every layer. Your data is protected.",
-  },
-  {
-    title: "Rapid Iteration",
-    description: "Fast feedback loops and continuous improvement. Build smarter, not just faster.",
-  },
-  {
-    title: "Post-Launch Partnership",
-    description: "We don't disappear after launch. We're invested in your long-term success.",
-  },
-  {
-    title: "Modern Tech Stack",
-    description: "Latest frameworks and tools that give you a competitive edge in the market.",
-  },
+  ["A conversation before a proposal", "We start by understanding the business and the problem the product should solve."],
+  ["Clear project scope", "We explain what is included and agree the scope before work begins."],
+  ["Design you can review", "You can see and approve the direction before development moves forward."],
+  ["Useful technology choices", "We choose tools to fit the project needs and the way the product will be used."],
+  ["Updates while we build", "You stay involved as the work takes shape and can review progress."],
+  ["Support after launch", "We can help with training, updates and ongoing care after release."],
 ];
 
 export default function WhyChooseBEKs() {
-  return (
-    <section className="relative py-24 px-4 sm:px-6 lg:px-8 bg-slate-900 overflow-hidden">
-      {/* Background glow elements */}
-      <div className="absolute inset-0 opacity-10 pointer-events-none">
-        <div className="absolute top-1/2 left-0 w-96 h-96 bg-neon-purple rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-neon-blue rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="relative z-10 max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
-            Why Forward-Thinking Teams Choose BEKs Build
-          </h2>
-          <p className="text-xl text-slate-300 max-w-2xl mx-auto">
-            We're not just developers—we're engineers building the future with you.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {reasons.map((reason, index) => (
-            <div
-              key={index}
-              className="group relative flex gap-6 p-6 rounded-xl glassmorphism-md border border-slate-700/50 hover:border-neon-blue/50 transition-all duration-300 hover:scale-105"
-            >
-              {/* Animated check circle */}
-              <div className="flex-shrink-0 relative">
-                <div className="absolute inset-0 w-10 h-10 rounded-full bg-gradient-to-r from-neon-blue to-neon-cyan opacity-0 group-hover:opacity-100 blur transition-opacity duration-300"></div>
-                <div className="relative w-10 h-10 rounded-full bg-gradient-to-r from-neon-blue/20 to-neon-cyan/20 border border-neon-blue/30 flex items-center justify-center group-hover:border-neon-blue transition-all duration-300">
-                  <Check className="h-6 w-6 text-neon-cyan group-hover:animate-pulse" />
-                </div>
-              </div>
-
-              {/* Content */}
-              <div className="flex-1">
-                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-neon-cyan transition-colors duration-300">
-                  {reason.title}
-                </h3>
-                <p className="text-slate-400 leading-relaxed group-hover:text-slate-300 transition-colors duration-300">
-                  {reason.description}
-                </p>
-              </div>
-
-              {/* Hover accent line */}
-              <div className="absolute inset-0 rounded-xl border border-neon-blue/0 group-hover:border-neon-blue/20 transition-all duration-300 pointer-events-none"></div>
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom accent */}
-        <div className="mt-16 pt-12 border-t border-slate-700/50 text-center">
-          <p className="text-slate-300 mb-4 text-lg">
-            Ready to build software that lasts?
-          </p>
-          <div className="inline-block glassmorphism px-8 py-3 rounded-lg border border-neon-cyan/30">
-            <span className="text-neon-cyan font-semibold">Let's start your journey</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+  return <section className="bg-[#F5F8FC] px-5 py-14 sm:px-8 sm:py-20"><div className="mx-auto max-w-7xl"><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{reasons.map(([title,body])=><article key={title} className="rounded-2xl border border-[#E2EAF3] bg-white p-6"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#EAF4FF] text-[#075EB5]"><Check size={20}/></span><h2 className="mt-4 text-lg font-extrabold">{title}</h2><p className="mt-2 text-sm leading-6 text-[#46566B]">{body}</p></article>)}</div><div data-whatsapp-clearance className="mt-12 rounded-3xl bg-[#07182E] p-7 text-white sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-9"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-[#19C2E6]">Products by BEKs Build</p><h2 className="mt-3 text-2xl font-extrabold">BEKTIX and DivineDesk are live.</h2><p className="mt-2 text-sm text-slate-300">See the products we’ve built for shops and ministries.</p></div><Link to="/portfolio" className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-5 font-extrabold text-[#10233B] sm:mt-0">Explore products <ArrowRight size={17}/></Link></div><div data-whatsapp-clearance className="mt-8 text-center"><Link to="/contact" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#FF7A1A] px-6 font-extrabold text-[#07182E]"><MessageCircle size={17}/> Start a conversation</Link></div></div></section>;
 }

@@ -1,20 +1,34 @@
+import { ArrowRight, Check, ChevronDown, CreditCard, MessageCircle, Workflow } from "lucide-react";
+import { lazy, Suspense, useState } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/sections/HeroSection";
-import TechStack from "@/components/sections/TechStack";
-import CTASection from "@/components/sections/CTASection";
-import { Reveal } from "@/components/motion/Reveal";
+const HomeServices = lazy(() => import("@/components/sections/HomeServices"));
+const PackagesGrid = lazy(() => import("@/components/sections/PackagesGrid"));
+
+const wa = (message: string) => `https://wa.me/233544188950?text=${encodeURIComponent(message)}`;
+const faqs = [
+  ["How much does a website cost?", "It depends on the pages and features you need. Message us on WhatsApp for a clear quote, with no obligation."],
+  ["How long does it take?", "Preview in 3-5 working days after deposit and content. The full project timing depends on its pages and features."],
+  ["What do you need from me to start?", "A short overview of your business, what you want the website to do, and the text, photos or brand materials you already have."],
+  ["Do I own my domain and website?", "Your domain and hosting are registered in your own name."],
+  ["What does the Care Plan cover?", "Updates, backups, small content changes and priority support."],
+  ["Can you add online payments or booking?", "Yes. Tell us what kind of payment or booking flow you need and we can discuss it for your project."],
+];
+
+function FAQ() {
+  const [open, setOpen] = useState<number | null>(0);
+  return <div className="mx-auto mt-10 max-w-3xl divide-y divide-[#E2EAF3] rounded-2xl border border-[#E2EAF3] bg-white px-5 sm:px-7">{faqs.map(([q, a], i) => <div key={q} className="py-1"><button className="flex min-h-14 w-full items-center justify-between gap-4 py-4 text-left font-bold text-[#10233B]" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>{q}<ChevronDown size={18} className={`shrink-0 text-[#0B84FF] transition-transform ${open === i ? "rotate-180" : ""}`} /></button>{open === i && <p className="max-w-2xl pb-5 pr-8 text-sm leading-6 text-[#334155]">{a}</p>}</div>)}</div>;
+}
 
 export default function Index() {
-  return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-slate-950 to-black">
-      <Header />
-      <main className="flex-1">
-        <HeroSection />
-        <Reveal><TechStack /></Reveal>
-        <Reveal><CTASection /></Reveal>
-      </main>
-      <Footer />
-    </div>
-  );
+  return <div className="min-h-screen bg-[#F5F8FC] text-[#10233B]"><Header /><main>
+    <HeroSection />
+    <Suspense fallback={<section className="px-5 py-12 text-center text-[#334155]" role="status">Loading services...</section>}><HomeServices /></Suspense>
+    <section data-whatsapp-clearance id="products" className="scroll-mt-24 bg-[#07182E] px-5 py-20 text-white sm:px-8 sm:py-24"><div className="mx-auto max-w-7xl"><p className="eyebrow text-[#19C2E6]">Made by BEKs Build</p><div className="mt-4 flex flex-wrap items-end justify-between gap-5"><h2 className="display-title max-w-2xl !text-white">Real products, already live.</h2><p className="max-w-md text-sm leading-6 text-slate-300">Products built for the everyday needs of shops and ministries.</p></div><div className="mt-10 grid gap-5 lg:grid-cols-2"><article className="rounded-3xl border border-white/10 bg-[#0D2B4D] p-6 sm:p-8"><div className="flex items-center justify-between"><span className="rounded-full bg-[#19C2E6]/10 px-3 py-1.5 text-xs font-bold text-[#19C2E6]">POINT OF SALE</span><CreditCard className="text-[#19C2E6]" /></div><h3 className="mt-5 text-3xl font-extrabold">BEKTIX</h3><p className="mt-2 text-slate-300">Online POS and shop management.</p><ul className="mt-5 grid gap-2 text-sm text-slate-200 sm:grid-cols-2">{["Fast sales", "Inventory", "Staff", "Daily reports"].map(x => <li key={x} className="flex items-center gap-2"><Check size={15} className="text-[#19C2E6]" />{x}</li>)}</ul><div className="mt-7 flex flex-wrap gap-3"><a className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#25D366] px-4 text-sm font-extrabold text-[#052b16]" href={wa("Hello BEKs Build, I’d like to ask for a BEKTIX demo.")} target="_blank" rel="noreferrer">Ask for a demo <MessageCircle size={16} /></a><a className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 px-4 text-sm font-bold hover:bg-white/5" href="https://bektix.vercel.app" target="_blank" rel="noreferrer">Visit BEKTIX <ArrowRight size={16} /></a></div></article><article className="rounded-3xl border border-white/10 bg-[#0D2B4D] p-6 sm:p-8"><div className="flex items-center justify-between"><span className="rounded-full bg-[#FF7A1A]/10 px-3 py-1.5 text-xs font-bold text-[#FF9A50]">CHURCH WORKSPACE</span><Workflow className="text-[#FF9A50]" /></div><h3 className="mt-5 text-3xl font-extrabold">DivineDesk</h3><p className="mt-2 text-slate-300">A digital workspace for churches and ministries.</p><ul className="mt-5 grid gap-2 text-sm text-slate-200 sm:grid-cols-2">{["Member care", "Giving", "Events and attendance", "Leadership reporting"].map(x => <li key={x} className="flex items-center gap-2"><Check size={15} className="text-[#19C2E6]" />{x}</li>)}</ul><div className="mt-7 flex flex-wrap gap-3"><a className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-4 text-sm font-extrabold text-[#10233B] hover:bg-slate-100" href="https://divine-desk.vercel.app" target="_blank" rel="noreferrer">Visit DivineDesk <ArrowRight size={16} /></a></div></article></div></div></section>
+    <section className="px-5 py-20 sm:px-8 sm:py-24"><div className="mx-auto max-w-7xl"><p className="eyebrow text-[#0B84FF]">How it works</p><h2 className="display-title mt-4 text-[#10233B]">A clear path from idea to launch.</h2><div className="process-grid mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{[{n:"01",t:"Discover",d:"A free consultation to understand your business and what you need."},{n:"02",t:"Design",d:"We shape the experience together and get your approval before building."},{n:"03",t:"Build",d:"We bring the agreed plan to life and keep you updated as it takes shape."},{n:"04",t:"Launch",d:"We help you get started with training and support after launch."}].map(x=><article key={x.n} className="relative rounded-2xl border border-[#E2EAF3] bg-white p-6"><span className="font-mono text-sm font-bold text-[#0B84FF]">{x.n}</span><h3 className="mt-4 text-xl font-extrabold">{x.t}</h3><p className="mt-2 text-sm leading-6 text-[#334155]">{x.d}</p></article>)}</div><a href="/process" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-extrabold text-[#0B84FF]">More about our process <ArrowRight size={16}/></a></div></section>
+    <Suspense fallback={<section className="px-5 py-12 text-center text-[#334155]" role="status">Loading packages...</section>}><PackagesGrid /></Suspense>
+    <section className="px-5 py-20 sm:px-8 sm:py-24"><div className="mx-auto max-w-7xl text-center"><p className="eyebrow text-[#0B84FF]">Questions, answered</p><h2 className="display-title mt-4 text-[#10233B]">Good to know before we begin.</h2><FAQ /></div></section>
+    <section data-whatsapp-clearance className="bg-[#07182E] px-5 py-16 text-white sm:px-8 sm:py-20"><div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-7 sm:flex-row sm:items-center"><div><p className="eyebrow text-[#19C2E6]">Your next step</p><h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Ready to build something great?</h2><p className="mt-3 text-slate-300">Tell us what you have in mind. We’ll start with a conversation.</p></div><div className="flex flex-wrap gap-3"><a href={wa("Hello BEKs Build, I’d like to discuss a project.")} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#25D366] px-5 font-extrabold text-[#052b16]"><MessageCircle size={18}/> WhatsApp 054 418 8950</a><a href="mailto:b.e.koranteng@gmail.com" className="inline-flex min-h-12 items-center rounded-xl border border-white/25 px-5 font-bold">Email us</a></div></div></section>
+  </main><Footer /></div>;
 }

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 export default function CTASection() {
   return (
-    <section className="relative py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-900 to-black overflow-hidden">
+    <section className="relative py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#101a2d] to-[#0d1728] overflow-hidden">
       {/* Static background depth */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">
         <div className="absolute inset-0 bg-gradient-to-r from-neon-blue/20 via-neon-cyan/20 to-neon-purple/20 blur-3xl"></div>
@@ -13,16 +13,16 @@ export default function CTASection() {
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-neon-cyan/15 rounded-full blur-3xl"></div>
 
       <div className="relative z-10 max-w-4xl mx-auto">
-        <div className="glassmorphism-lg p-16 rounded-2xl border-2 border-neon-cyan/40 text-center hover:border-neon-cyan transition-all duration-300 group">
+        <div className="liquid-glass p-10 sm:p-16 rounded-[2rem] border border-white/20 text-center transition-all duration-300 group hover:-translate-y-1">
           {/* Main heading */}
-          <h2 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-8 leading-tight">
+          <h2 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-[#f8fafc] mb-8 leading-tight">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-neon-cyan to-neon-purple">
-              Ready to Build What's Next?
+              Ready to make something meaningful?
             </span>
           </h2>
 
           {/* Subtext */}
-          <p className="text-xl sm:text-2xl text-slate-300 mb-12 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-xl sm:text-2xl text-[#cbd5e1] mb-12 leading-relaxed max-w-2xl mx-auto">
             Let's turn your idea into a powerful digital product that drives real business results. The future starts here.
           </p>
 
@@ -33,7 +33,7 @@ export default function CTASection() {
               className="relative inline-flex items-center justify-center px-10 py-4 rounded-lg font-bold text-lg bg-gradient-to-r from-neon-blue to-neon-cyan text-slate-900 overflow-hidden group/btn hover:shadow-glow-lg transition-all duration-300 hover:scale-105"
             >
               <span className="relative z-10 flex items-center justify-center">
-                Start Your Build
+                Tell us about your idea
                 <ArrowRight className="ml-2 h-5 w-5" />
               </span>
               <div className="absolute inset-0 bg-gradient-to-r from-neon-cyan to-neon-blue opacity-0 group-hover/btn:opacity-20 blur transition-opacity"></div>
@@ -50,29 +50,29 @@ export default function CTASection() {
           </div>
 
           {/* Bottom text */}
-          <p className="text-slate-400 text-sm">
+          <p className="text-[#94a3b8] text-sm">
             No commitment. No pressure. Just a conversation about what's possible.
           </p>
 
           {/* Decorative elements */}
-          <div className="mt-8 pt-8 border-t border-slate-700/50 flex justify-center gap-8 text-slate-400 text-sm">
+          <div className="mt-8 pt-8 border-t border-[#334155]/50 flex justify-center gap-8 text-[#94a3b8] text-sm">
             <div className="flex items-center gap-2">
-              <span className="text-neon-cyan">✓</span>
+              <span className="text-neon-cyan">Included</span>
               <span>Free Consultation</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-neon-cyan">✓</span>
+              <span className="text-neon-cyan">Included</span>
               <span>Custom Solutions</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-neon-cyan">✓</span>
+              <span className="text-neon-cyan">Included</span>
               <span>Expert Team</span>
             </div>
           </div>
         </div>
 
         {/* Delivery principles */}
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-8 text-slate-400">
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-8 text-[#94a3b8]">
           <div className="text-center">
             <div className="text-2xl font-bold text-neon-blue mb-1">01</div>
             <div className="text-sm">Start with the right problem</div>

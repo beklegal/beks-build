@@ -1,142 +1,14 @@
-import {
-  Lightbulb,
-  Pencil,
-  Code,
-  Rocket,
-  TrendingUp,
-} from "lucide-react";
+import { Check, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const steps = [
-  {
-    number: 1,
-    title: "Vision & Discovery",
-    description: "Understanding your goals, audience, and unique challenges.",
-    icon: Lightbulb,
-  },
-  {
-    number: 2,
-    title: "System Design",
-    description: "Architecting scalable solutions with cutting-edge technologies.",
-    icon: Pencil,
-  },
-  {
-    number: 3,
-    title: "Engineering & Testing",
-    description: "Building robust, tested code following modern best practices.",
-    icon: Code,
-  },
-  {
-    number: 4,
-    title: "Deployment",
-    description: "Smooth, zero-downtime deployment to production environments.",
-    icon: Rocket,
-  },
-  {
-    number: 5,
-    title: "Continuous Evolution",
-    description: "Monitoring, optimization, and ongoing improvements for growth.",
-    icon: TrendingUp,
-  },
+  { n: "01", title: "Talk", body: "A free WhatsApp consultation to understand your business and what you need.", deliver: "A shared understanding of the project." },
+  { n: "02", title: "Plan", body: "We agree the scope, key features and clear project scope before work begins.", deliver: "A clear plan and agreed scope." },
+  { n: "03", title: "Design", body: "We shape the experience and get your approval before building.", deliver: "A design direction you can review." },
+  { n: "04", title: "Build", body: "We build the agreed experience and keep you updated as it takes shape.", deliver: "A working product for your review." },
+  { n: "05", title: "Launch", body: "We help you get started with training and support after launch.", deliver: "A launched product and support options." },
 ];
 
 export default function ProcessSection() {
-  return (
-    <section className="relative py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-black to-slate-900 overflow-hidden">
-      {/* Background elements */}
-      <div className="absolute inset-0 opacity-5 pointer-events-none">
-        <div className="absolute top-1/2 right-0 w-96 h-96 bg-neon-cyan rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
-            How We Engineer the Future
-          </h2>
-          <p className="text-xl text-slate-300 max-w-2xl mx-auto">
-            A proven process designed to transform your vision into reality.
-          </p>
-        </div>
-
-        {/* Timeline */}
-        <div className="relative">
-          {/* Horizontal line */}
-          <div className="hidden lg:block absolute top-16 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-neon-blue/30 to-transparent"></div>
-
-          {/* Steps */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-            {steps.map((step, index) => {
-              const Icon = step.icon;
-
-              return (
-                <div
-                  key={index}
-                  className="relative group"
-                >
-                  {/* Step card */}
-                  <div className="glassmorphism-md p-6 rounded-xl border border-slate-700/50 hover:border-neon-cyan/50 transition-all duration-300 h-full flex flex-col hover:scale-105">
-                    {/* Icon container */}
-                    <div className="mb-6 relative">
-                      <div className="absolute inset-0 w-16 h-16 rounded-full bg-gradient-to-r from-neon-cyan/20 to-neon-blue/20 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                      <div className="relative w-16 h-16 rounded-full bg-gradient-to-r from-neon-cyan/10 to-neon-blue/10 border-2 border-neon-cyan/30 flex items-center justify-center group-hover:border-neon-cyan group-hover:shadow-glow-cyan transition-all duration-300">
-                        <Icon className="w-8 h-8 text-neon-cyan group-hover:animate-pulse" />
-                      </div>
-                      {/* Step number */}
-                      <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gradient-to-r from-neon-blue to-neon-cyan flex items-center justify-center text-slate-900 font-bold text-sm">
-                        {step.number}
-                      </div>
-                    </div>
-
-                    {/* Content */}
-                    <h3 className="text-lg font-bold text-white mb-3 group-hover:text-neon-cyan transition-colors duration-300">
-                      {step.title}
-                    </h3>
-
-                    <p className="text-slate-400 text-sm leading-relaxed flex-1 group-hover:text-slate-300 transition-colors duration-300">
-                      {step.description}
-                    </p>
-
-                    {/* Arrow (visible on hover) */}
-                    <div className="mt-4 flex items-center text-neon-cyan opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-1">
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </div>
-                  </div>
-
-                  {/* Connection line for mobile */}
-                  {index < steps.length - 1 && (
-                    <div className="lg:hidden flex justify-center my-6">
-                      <div className="w-1 h-8 bg-gradient-to-b from-neon-cyan/50 to-transparent"></div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="mt-20 pt-16 border-t border-slate-700/50 text-center">
-          <p className="text-slate-300 text-lg mb-6">
-            Ready to start your engineering journey?
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              to="/contact"
-              className="inline-block px-8 py-3 rounded-lg bg-gradient-to-r from-neon-blue to-neon-cyan text-slate-900 font-bold hover:shadow-glow-lg transition-all duration-300 hover:scale-105"
-            >
-              Begin Your Project
-            </Link>
-            <Link
-              to="/services"
-              className="inline-block px-8 py-3 rounded-lg border-2 border-neon-cyan/50 text-neon-cyan font-bold hover:border-neon-cyan hover:bg-neon-cyan/10 transition-all duration-300 backdrop-blur-sm"
-            >
-              Learn More
-            </Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+  return <section className="bg-[#F5F8FC] px-5 py-14 sm:px-8 sm:py-20"><div className="mx-auto max-w-7xl"><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{steps.map((s,i)=><article key={s.n} className="relative rounded-2xl border border-[#E2EAF3] bg-white p-6">{i<steps.length-1&&<span aria-hidden className="absolute left-14 right-[-1rem] top-10 hidden h-px bg-[#B9D7F5] lg:block"/>}<span className="relative grid h-10 w-10 place-items-center rounded-full bg-[#EAF4FF] text-xs font-extrabold text-[#075EB5]">{s.n}</span><h2 className="mt-5 text-xl font-extrabold">{s.title}</h2><p className="mt-2 text-sm leading-6 text-[#46566B]">{s.body}</p><p className="mt-5 border-t border-[#E2EAF3] pt-4 text-xs font-bold uppercase tracking-wide text-[#075EB5]">You get</p><p className="mt-1 text-sm text-[#334860]">{s.deliver}</p></article>)}</div><div data-whatsapp-clearance className="mt-10 rounded-3xl bg-[#0D2B4D] p-7 text-white sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-9"><div><h2 className="text-2xl font-extrabold">Have a project in mind?</h2><p className="mt-2 text-sm text-slate-300">We can start with a conversation and work out what fits.</p></div><Link to="/contact" className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#FF7A1A] px-5 font-extrabold text-[#07182E] sm:mt-0"><MessageCircle size={17}/> Talk to us</Link></div></div></section>;
 }

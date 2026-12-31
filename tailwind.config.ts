@@ -101,12 +101,12 @@ export default {
           "0%, 100%": {
             opacity: "1",
             "box-shadow":
-              "0 0 20px rgba(33, 150, 243, 0.5), 0 0 40px rgba(33, 150, 243, 0.2)",
+              "0 0 20px rgba(8, 66, 140, 0.5), 0 0 40px rgba(8, 66, 140, 0.2)",
           },
           "50%": {
             opacity: "0.8",
             "box-shadow":
-              "0 0 30px rgba(33, 150, 243, 0.7), 0 0 60px rgba(33, 150, 243, 0.3)",
+              "0 0 30px rgba(8, 66, 140, 0.7), 0 0 60px rgba(8, 66, 140, 0.3)",
           },
         },
         float: {
@@ -119,11 +119,11 @@ export default {
         },
         "glow-pulse": {
           "0%, 100%": {
-            "text-shadow": "0 0 10px rgba(33, 150, 243, 0.5)",
+            "text-shadow": "0 0 10px rgba(8, 66, 140, 0.5)",
           },
           "50%": {
             "text-shadow":
-              "0 0 20px rgba(33, 150, 243, 0.8), 0 0 30px rgba(0, 229, 255, 0.5)",
+              "0 0 20px rgba(8, 66, 140, 0.8), 0 0 30px rgba(0, 229, 255, 0.5)",
           },
         },
         "slide-down": {
@@ -165,8 +165,8 @@ export default {
         shimmer: "shimmer 2s infinite",
       },
       boxShadow: {
-        glow: "0 0 20px rgba(33, 150, 243, 0.5)",
-        "glow-lg": "0 0 40px rgba(33, 150, 243, 0.4)",
+        glow: "0 0 20px rgba(8, 66, 140, 0.5)",
+        "glow-lg": "0 0 40px rgba(8, 66, 140, 0.4)",
         "glow-cyan": "0 0 20px rgba(0, 229, 255, 0.5)",
         "glow-purple": "0 0 20px rgba(147, 51, 234, 0.5)",
         "glow-pink": "0 0 20px rgba(236, 72, 153, 0.5)",

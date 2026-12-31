@@ -6,7 +6,7 @@ let sendStub = vi.fn(async () => ({}));
 vi.mock("resend", () => {
   return {
     Resend: class {
-      emails = { send: (...args: any[]) => sendStub(...args) };
+      emails = { send: (...args: any[]) => (sendStub as (...values: any[]) => Promise<unknown>)(...args) };
     },
   };
 });
@@ -33,7 +33,7 @@ describe("handleContactForm", () => {
     const req = { body: { name: "", email: "", message: "" } } as any;
     const res = mockRes() as any;
 
-    await handleContactForm(req, res);
+    await handleContactForm(req, res, vi.fn());
 
     expect(res.status).toHaveBeenCalledWith(400);
     expect(res.status().json).toHaveBeenCalledWith(
@@ -45,7 +45,7 @@ describe("handleContactForm", () => {
     const req = { body: { name: "Test", email: "not-an-email", message: "Hi" } } as any;
     const res = mockRes() as any;
 
-    await handleContactForm(req, res);
+    await handleContactForm(req, res, vi.fn());
 
     expect(res.status).toHaveBeenCalledWith(400);
     expect(res.status().json).toHaveBeenCalledWith(
@@ -57,7 +57,7 @@ describe("handleContactForm", () => {
     const req = { body: { name: "Alice", email: "alice@example.com", message: "Hello" } } as any;
     const res = mockRes() as any;
 
-    await handleContactForm(req, res);
+    await handleContactForm(req, res, vi.fn());
 
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.status().json).toHaveBeenCalledWith(
@@ -74,7 +74,7 @@ describe("handleContactForm", () => {
     const req = { body: { name: "Bob", email: "bob@example.com", message: "Hi there" } } as any;
     const res = mockRes() as any;
 
-    await handleContactForm(req, res);
+    await handleContactForm(req, res, vi.fn());
 
     // Should have called send at least once (to admin)
     expect(sendStub).toHaveBeenCalled();

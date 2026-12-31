@@ -1,127 +1,16 @@
-import {
-  Code2,
-  Globe,
-  Smartphone,
-  Palette,
-  Plug,
-  Cloud,
-  Wrench,
-} from "lucide-react";
+import { ArrowRight, Cloud, Code2, LifeBuoy, Palette, Search, Smartphone, Workflow } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const services = [
-  {
-    title: "Custom Software Engineering",
-    description: "Tailored solutions engineered from the ground up to solve your unique challenges.",
-    icon: Code2,
-    accent: "neon-blue",
-  },
-  {
-    title: "Web Applications",
-    description: "Next-gen web apps built with cutting-edge technologies for blazing performance.",
-    icon: Globe,
-    accent: "neon-cyan",
-  },
-  {
-    title: "Mobile App Development",
-    description: "Native and cross-platform apps that feel like the future in your users' hands.",
-    icon: Smartphone,
-    accent: "neon-purple",
-  },
-  {
-    title: "UI/UX & Product Design",
-    description: "Beautiful, intuitive interfaces that drive engagement and conversions.",
-    icon: Palette,
-    accent: "neon-blue",
-  },
-  {
-    title: "API & System Integration",
-    description: "Robust APIs and seamless integrations with third-party systems.",
-    icon: Plug,
-    accent: "neon-cyan",
-  },
-  {
-    title: "Cloud & DevOps Infrastructure",
-    description: "Scalable cloud infrastructure and modern deployment pipelines for rapid evolution.",
-    icon: Cloud,
-    accent: "neon-purple",
-  },
-  {
-    title: "Ongoing Maintenance & Support",
-    description: "Post-launch partnership to keep your applications running at peak performance.",
-    icon: Wrench,
-    accent: "neon-blue",
-  },
+  { id: "web-development", title: "Web Development", description: "Business websites and web applications designed to make your services clear and easy to reach.", icon: Code2, details: ["Business websites", "Landing pages", "Web applications"] },
+  { id: "mobile-app-development", title: "Mobile App Development", description: "Mobile products for customers and teams, shaped around the work they need to do.", icon: Smartphone, details: ["Customer apps", "Internal team tools", "Mobile-first experiences"] },
+  { id: "ui-ux-design", title: "UI/UX Design", description: "Clear user flows and interfaces that help people find information and finish tasks.", icon: Palette, details: ["User flows", "Interface design", "Interactive prototypes"] },
+  { id: "cloud-solutions", title: "Cloud Solutions", description: "Cloud setup and deployment support for the digital tools your organisation uses.", icon: Cloud, details: ["Cloud setup", "Deployment", "System integration"] },
+  { id: "seo-digital-marketing", title: "SEO & Digital Marketing", description: "Help people find your business and understand what you offer online.", icon: Search, details: ["Basic SEO", "Search visibility", "Digital presence"] },
+  { id: "maintenance-support", title: "Maintenance & Support", description: "Ongoing help with updates, backups and small content changes after launch.", icon: LifeBuoy, details: ["Updates and backups", "Small content changes", "Priority support"] },
+  { id: "custom-software", title: "Custom Software", description: "Business systems and applications shaped around your organisation's needs.", icon: Workflow, details: ["Business systems", "POS and reporting", "Custom workflows"] },
 ];
 
-const accentColors = {
-  "neon-blue": "border-neon-blue/40 hover:border-neon-blue hover:shadow-glow hover:bg-neon-blue/5",
-  "neon-cyan": "border-neon-cyan/40 hover:border-neon-cyan hover:shadow-glow-cyan hover:bg-neon-cyan/5",
-  "neon-purple": "border-neon-purple/40 hover:border-neon-purple hover:shadow-glow-purple hover:bg-neon-purple/5",
-};
-
-const iconColors = {
-  "neon-blue": "text-neon-blue",
-  "neon-cyan": "text-neon-cyan",
-  "neon-purple": "text-neon-purple",
-};
-
 export default function ServicesGrid() {
-  return (
-    <section className="relative py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-900 to-black overflow-hidden">
-      {/* Background elements */}
-      <div className="absolute inset-0 opacity-5 pointer-events-none">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-neon-blue rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-neon-cyan rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
-            Future Services
-          </h2>
-          <p className="text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Comprehensive digital solutions engineered for forward-thinking teams building the next generation of software.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            const colorClass = accentColors[service.accent as keyof typeof accentColors];
-            const iconColor = iconColors[service.accent as keyof typeof iconColors];
-
-            return (
-              <div
-                key={index}
-                className={`glassmorphism-md p-8 rounded-xl border-2 transition-all duration-300 group hover:scale-105 ${colorClass}`}
-              >
-                <div className={`mb-6 inline-block p-4 rounded-lg bg-gradient-to-br ${
-                  service.accent === "neon-blue" ? "from-neon-blue/20 to-neon-blue/10" :
-                  service.accent === "neon-cyan" ? "from-neon-cyan/20 to-neon-cyan/10" :
-                  "from-neon-purple/20 to-neon-purple/10"
-                } group-hover:from-opacity-30 transition-all duration-300`}>
-                  <Icon className={`w-8 h-8 ${iconColor} group-hover:animate-pulse`} />
-                </div>
-
-                <h3 className="text-xl font-bold text-white mb-3 group-hover:text-neon-cyan transition-colors duration-300">
-                  {service.title}
-                </h3>
-
-                <p className="text-slate-400 leading-relaxed group-hover:text-slate-300 transition-colors duration-300">
-                  {service.description}
-                </p>
-
-                <div className={`mt-6 pt-6 border-t border-slate-700/50 flex items-center ${iconColor} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}>
-                  <span className="text-sm font-semibold">Learn more</span>
-                  <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
+  return <section className="bg-[#F5F8FC] px-5 py-14 sm:px-8 sm:py-20"><div className="mx-auto max-w-7xl"><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{services.map(({ id, title, description, icon: Icon, details })=><article id={id} key={id} className="scroll-mt-24 last:lg:col-start-2 rounded-2xl border border-[#D8E2EE] bg-white p-6 transition hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(16,35,59,.08)]"><span className="grid h-11 w-11 place-items-center rounded-xl bg-[#EAF4FF] text-[#0B84FF]"><Icon size={21}/></span><h2 className="mt-5 text-xl font-extrabold">{title}</h2><p className="mt-3 text-sm leading-6 text-[#334155]">{description}</p><ul className="mt-4 space-y-2 border-t border-[#E2EAF3] pt-4 text-sm font-semibold text-[#27384D]">{details.map((detail)=><li key={detail}>{detail}</li>)}</ul><Link to={`/services#${id}`} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-extrabold text-[#075EB5]">Learn more <ArrowRight size={16}/></Link></article>)}</div><div data-whatsapp-clearance className="mt-12 rounded-3xl bg-[#0D2B4D] p-7 text-white sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-9"><div><p className="text-2xl font-extrabold">See our packages</p><p className="mt-2 text-sm text-slate-100">Website, care and custom software scopes with a project-specific quote.</p></div><Link to="/packages" className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#FF7A1A] px-5 font-extrabold text-[#07182E] sm:mt-0">Explore packages <ArrowRight size={17}/></Link></div></div></section>;
 }
